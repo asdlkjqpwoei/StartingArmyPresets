@@ -2,19 +2,8 @@ package.path = "src/?.lua;" .. package.path
 
 local presets = require("script.starting_army_presets.presets")
 
-local registry
-local registry_storage = {}
-
-function registry_storage:svr_save_registry_string(_, value)
-	registry = value
-end
-
-function registry_storage:svr_load_registry_string()
-	return registry
-end
-
-assert(presets.load(registry_storage).budget == 8000)
-assert(next(presets.load(registry_storage).armies) == nil)
+assert(presets.decode(nil).budget == 8000)
+assert(next(presets.decode(nil).armies) == nil)
 assert(presets.parse_budget(" 0 ") == 0)
 assert(presets.parse_budget("12456") == 12456)
 assert(presets.parse_budget("4e3") == nil)
@@ -31,13 +20,12 @@ local data = {
 		faction_c = {}
 	}
 }
-assert(presets.save(registry_storage, data))
-
-local restored = presets.load(registry_storage)
+local record = presets.encode(data)
+local restored = presets.decode(record)
 assert(presets.equal(data.armies.faction_a, restored.armies.faction_a))
 assert(presets.equal(data.armies.faction_b, restored.armies.faction_b))
 assert(restored.armies.faction_c == nil)
-assert(presets.encode(restored) == registry)
+assert(presets.encode(restored) == record)
 
 local roster = { one = { cost = 4000 }, two = { cost = 4001 }, free = { cost = 0 } }
 assert(presets.can_add({}, roster, 8000, 19, "one"))
@@ -54,7 +42,3 @@ assert(presets.spent(army, roster) == 8000)
 table.remove(army, 1)
 assert(presets.spent(army, roster) == 4000)
 assert(#restored.armies.faction_a == 3)
-
-assert(presets.save(registry_storage, { budget = 5600, armies = {} }))
-assert(presets.load(registry_storage).budget == 5600)
-assert(next(presets.load(registry_storage).armies) == nil)

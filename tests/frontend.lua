@@ -1,4 +1,5 @@
 package.path = "src/?.lua;" .. package.path
+unpack = unpack or table.unpack
 
 local localization = require("script.starting_army_presets.text")
 local presets = require("script.starting_army_presets.presets")
@@ -203,8 +204,27 @@ end
 
 package.loaded["script.starting_army_presets.catalog"] = { roster = roster }
 
-local registry, on_init, sync, accepts_click, on_click
+local stored, on_init, sync, accepts_click, on_click
 local timer = {}
+local storage = {}
+local test_path = "frontend-presets"
+
+function storage.path()
+	return test_path
+end
+
+function storage.load(path, registry)
+	assert(path == test_path and registry == core)
+	return presets.decode(stored)
+end
+
+function storage.save(path, data, expected)
+	assert(path == test_path and expected == presets.encode(presets.decode(stored)))
+	stored = presets.encode(data)
+	return true
+end
+
+package.loaded["script.starting_army_presets.storage"] = storage
 
 function timer:repeat_real_callback(callback, _, name)
 	assert(name == "starting_army_presets_frontend")
@@ -265,14 +285,6 @@ function core:get_or_create_component(id, layout, parent)
 	return item
 end
 
-function core:svr_load_registry_string()
-	return registry
-end
-
-function core:svr_save_registry_string(_, value)
-	registry = value
-end
-
 local function click(id, parent)
 	local item = assert(parent:Find(id), id)
 	assert(item:VisibleFromRoot())
@@ -325,7 +337,7 @@ click("sap_remove_1_art", assert(preview:Find("sap_remove_1")))
 budget_label(panel, "sap_remaining", 8000, 8000)
 click("sap_buy_2", panel)
 click("sap_editor_save", panel)
-assert(presets.load(core).armies.first[1] == "first_high")
+assert(storage.load(test_path, core).armies.first[1] == "first_high")
 
 faction = "second"
 sync()
@@ -334,15 +346,15 @@ budget_label(strip, "sap_strip_budget", 8000, 8000)
 click("sap_open", strip)
 click("sap_buy_1", panel)
 click("sap_editor_save", panel)
-local armies = presets.load(core).armies
+local armies = storage.load(test_path, core).armies
 assert(armies.first[1] == "first_high" and armies.second[1] == "second_low")
 click("sap_editor_clear", panel)
-assert(presets.load(core).armies.second == nil and presets.load(core).armies.first[1] == "first_high")
+assert(storage.load(test_path, core).armies.second == nil and storage.load(test_path, core).armies.first[1] == "first_high")
 
 panel:Find("sap_budget_input"):SetStateText("350")
 click("sap_budget_apply", panel)
 budget_label(panel, "sap_remaining", 350, 350)
-assert(next(presets.load(core).armies) == nil)
+assert(next(storage.load(test_path, core).armies) == nil)
 click("sap_buy_1", panel)
 budget_label(panel, "sap_remaining", 350, 350)
 

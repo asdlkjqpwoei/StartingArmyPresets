@@ -137,9 +137,18 @@ function core:add_listener(_, event, condition, action)
 	listeners[event] = { condition = condition, action = action }
 end
 
-function core:svr_load_registry_string()
-	return registry
+local storage = {}
+
+function storage.path()
+	return "campaign-presets"
 end
+
+function storage.load(path, reader)
+	assert(path == "campaign-presets" and reader == core)
+	return presets.decode(registry)
+end
+
+package.loaded["script.starting_army_presets.storage"] = storage
 
 local function world()
 	local interface = {}

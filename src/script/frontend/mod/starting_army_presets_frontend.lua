@@ -2,8 +2,10 @@ local presets = require("script.starting_army_presets.presets")
 local catalog = require("script.starting_army_presets.catalog")
 local ui = require("script.starting_army_presets.widgets")
 local localization = require("script.starting_army_presets.text")
+local storage = require("script.starting_army_presets.storage")
 
 local text, data, selection, editor
+local preset_path, saved_snapshot
 local drafts, catalogs = {}, {}
 local button_height = 34
 local page_arrow_width, page_arrow_height = 49, 45
@@ -274,13 +276,27 @@ local function open_editor()
 		category_widgets = old_visible and 32 or 0,
 		unit_widgets = old_visible and 80 or 0
 	}
-	selection.status = nil
+	selection.status = not saved_snapshot and text.load_failed or nil
 	draw_editor()
 end
 
 local function refresh()
 	draw_strip()
 	draw_editor()
+end
+
+local function persist(changed)
+	if not saved_snapshot then
+		return false
+	end
+
+	local ok, problem = storage.save(preset_path, changed, saved_snapshot)
+	if ok then
+		saved_snapshot = presets.encode(changed)
+	else
+		out("[Starting Army Presets] Could not save presets. " .. problem)
+	end
+	return ok
 end
 
 local function save()
@@ -296,7 +312,7 @@ local function save()
 	else
 		local previous = data.armies[selection.faction]
 		data.armies[selection.faction] = #army > 0 and presets.copy(army) or nil
-		if presets.save(core, data) then
+		if persist(data) then
 			selection.status = text.saved
 		else
 			data.armies[selection.faction] = previous
@@ -309,7 +325,7 @@ end
 local function clear()
 	local previous = data.armies[selection.faction]
 	data.armies[selection.faction] = nil
-	if presets.save(core, data) then
+	if persist(data) then
 		drafts[selection.faction] = {}
 		selection.status = text.cleared
 	else
@@ -325,7 +341,7 @@ local function change_budget()
 		selection.status = text.bad_budget
 	elseif amount ~= data.budget then
 		local changed = { budget = amount, armies = {} }
-		if presets.save(core, changed) then
+		if persist(changed) then
 			data = changed
 			drafts = { [selection.faction] = {} }
 			editor.input:SetStateText("")
@@ -486,13 +502,21 @@ local function sync_selection()
 	end
 
 	if not data then
-		data = presets.load(core)
+		local result, problem = storage.load(preset_path, core)
+		if result then
+			data = result
+			saved_snapshot = presets.encode(result)
+		else
+			data = presets.decode(nil)
+			out("[Starting Army Presets] Could not load presets. " .. problem)
+		end
 	end
 
 	close_editor()
 	local reserved = tonumber(leader:Call('UnitList.Filter(UnitRecordContext.UiUnitGroupContext.ParentGroup.Key == "heroes_agents").Size')) or 0
 	selection = {
 		faction = faction,
+		status = not saved_snapshot and text.load_failed or nil,
 		name = leader:Call("FactionRecordContext.Name") or faction,
 		key = key,
 		slots = presets.max_units + 1 - math.max(1, reserved),
@@ -511,6 +535,7 @@ end
 
 local function initialize()
 	text = localization.for_language(common.get_context_value("LocLanguage"))
+	preset_path = storage.path()
 
 	core:add_listener("StartingArmyPresetsFrontendClick", "ComponentLClickUp", is_own_click, on_click, true)
 	core:get_tm():repeat_real_callback(sync_selection, 250, "starting_army_presets_frontend")

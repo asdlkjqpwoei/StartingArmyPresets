@@ -4,8 +4,6 @@ local presets = {
 	max_budget = 2147483647
 }
 
-local registry_key = "starting_army_presets_v1"
-
 local function escape_character(character)
 	return string.format("%%%02X", string.byte(character))
 end
@@ -99,16 +97,6 @@ function presets.encode(data)
 
 	table.sort(entries)
 	return "1|" .. tostring(data.budget) .. "|" .. table.concat(entries, ";")
-end
-
-function presets.load(storage)
-	return presets.decode(storage:svr_load_registry_string(registry_key))
-end
-
-function presets.save(storage, data)
-	local encoded = presets.encode(data)
-	storage:svr_save_registry_string(registry_key, encoded)
-	return storage:svr_load_registry_string(registry_key) == encoded
 end
 
 function presets.spent(army, roster)

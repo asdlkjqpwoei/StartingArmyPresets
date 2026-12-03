@@ -49,13 +49,16 @@ if(BUILD_TESTING)
 	find_program(WH3_LUA_EXECUTABLE NAMES lua5.1 lua51 lua DOC "Lua interpreter for the mod tests")
 	if(WH3_LUA_EXECUTABLE)
 		add_test(NAME PresetsAndBudget COMMAND "${WH3_LUA_EXECUTABLE}" tests/presets.lua)
+		add_test(NAME PresetPersistence
+			COMMAND "${WH3_LUA_EXECUTABLE}" tests/storage.lua "${CMAKE_CURRENT_BINARY_DIR}/preset-persistence-test.txt"
+		)
 		add_test(NAME OpeningCampaign COMMAND "${WH3_LUA_EXECUTABLE}" tests/campaign.lua)
 		add_test(NAME FrontendControls COMMAND "${WH3_LUA_EXECUTABLE}" tests/frontend.lua CN)
 		add_test(NAME FrontendTraditionalChinese COMMAND "${WH3_LUA_EXECUTABLE}" tests/frontend.lua ZH)
 		add_test(NAME FrontendEnglish COMMAND "${WH3_LUA_EXECUTABLE}" tests/frontend.lua EN)
 		add_test(NAME FrontendLanguageFallback COMMAND "${WH3_LUA_EXECUTABLE}" tests/frontend.lua FR)
 		set_tests_properties(
-			PresetsAndBudget OpeningCampaign FrontendControls FrontendTraditionalChinese
+			PresetsAndBudget PresetPersistence OpeningCampaign FrontendControls FrontendTraditionalChinese
 			FrontendEnglish FrontendLanguageFallback PROPERTIES
 			WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
 		)

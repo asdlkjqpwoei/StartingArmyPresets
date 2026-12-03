@@ -1,5 +1,6 @@
 local presets = require("script.starting_army_presets.presets")
 local catalog = require("script.starting_army_presets.catalog")
+local storage = require("script.starting_army_presets.storage")
 
 local save_key = "starting_army_presets_opening_v1"
 local state
@@ -193,8 +194,13 @@ local function new_campaign()
 		return
 	end
 
+	local data, problem = storage.load(storage.path(), core)
+	if not data then
+		log("Could not load presets. " .. problem)
+		return
+	end
+
 	local player_key = player:name()
-	local data = presets.load(core)
 	state = {
 		player = player_key,
 		turn = cm:turn_number(),
