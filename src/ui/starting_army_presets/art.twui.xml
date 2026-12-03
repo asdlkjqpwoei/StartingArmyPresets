@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout version="142">
+	<hierarchy>
+		<root this="25A9811C-BF13-44DB-815A000000000300">
+			<art this="25A9811C-BF13-44DB-815A000000000301"/>
+		</root>
+	</hierarchy>
+	<components>
+		<art this="25A9811C-BF13-44DB-815A000000000301" id="art" uniqueguid="25A9811C-BF13-44DB-815A000000000301" uniqueguid_in_template="25A9811C-BF13-44DB-815A000000000301" priority="220" soundcategory="UI_GBL_TMP_Unit_Card" currentstate="25A9811C-BF13-44DB-815A000000000302" defaultstate="25A9811C-BF13-44DB-815A000000000302">
+			<callbackwithcontextlist>
+				<callback_with_context callback_id="Button"/>
+			</callbackwithcontextlist>
+			<componentimages>
+				<component_image this="25A9811C-BF13-44DB-815A000000000318" uniqueguid="25A9811C-BF13-44DB-815A000000000318"/>
+				<component_image this="25A9811C-BF13-44DB-815A000000000319" uniqueguid="25A9811C-BF13-44DB-815A000000000319" imagepath="ui/skins/default/unit_card_frame_plain.png"/>
+				<component_image this="25A9811C-BF13-44DB-815A00000000031A" uniqueguid="25A9811C-BF13-44DB-815A00000000031A" imagepath="ui/skins/default/unit_card_selected_hover.png"/>
+			</componentimages>
+			<states>
+				<active this="25A9811C-BF13-44DB-815A000000000302" name="active" width="62" height="90" interactive="true" uniqueguid="25A9811C-BF13-44DB-815A000000000302">
+					<imagemetrics>
+						<image this="25A9811C-BF13-44DB-815A00000000030C" uniqueguid="25A9811C-BF13-44DB-815A00000000030C" componentimage="25A9811C-BF13-44DB-815A000000000318" width="62" height="90"/>
+						<image this="25A9811C-BF13-44DB-815A00000000030D" uniqueguid="25A9811C-BF13-44DB-815A00000000030D" componentimage="25A9811C-BF13-44DB-815A000000000319" width="62" height="90"/>
+						<image this="25A9811C-BF13-44DB-815A000000000314" uniqueguid="25A9811C-BF13-44DB-815A000000000314" componentimage="25A9811C-BF13-44DB-815A00000000031A" width="62" height="90" colour="#FFFFFF00"/>
+					</imagemetrics>
+					<transitionmap>
+						<transition transition_m_target_state="25A9811C-BF13-44DB-815A000000000303" transition_m_transition_time="120" transition_m_interpolation_property_mask="64"/>
+					</transitionmap>
+				</active>
+				<hover this="25A9811C-BF13-44DB-815A000000000303" name="hover" width="62" height="90" interactive="true" uniqueguid="25A9811C-BF13-44DB-815A000000000303">
+					<imagemetrics>
+						<image this="25A9811C-BF13-44DB-815A00000000030E" uniqueguid="25A9811C-BF13-44DB-815A00000000030E" componentimage="25A9811C-BF13-44DB-815A000000000318" width="62" height="90" shader_name="brighten_t0" shadertechnique_vars="1.00,0.00,0.00,0.00"/>
+						<image this="25A9811C-BF13-44DB-815A00000000030F" uniqueguid="25A9811C-BF13-44DB-815A00000000030F" componentimage="25A9811C-BF13-44DB-815A000000000319" width="62" height="90"/>
+						<image this="25A9811C-BF13-44DB-815A000000000315" uniqueguid="25A9811C-BF13-44DB-815A000000000315" componentimage="25A9811C-BF13-44DB-815A00000000031A" width="62" height="90" colour="#FFFFFFFF"/>
+					</imagemetrics>
+					<transitionmap>
+						<transition index="1" transition_m_target_state="25A9811C-BF13-44DB-815A000000000302" transition_m_transition_time="120" transition_m_interpolation_property_mask="64"/>
+						<transition index="2" transition_m_target_state="25A9811C-BF13-44DB-815A000000000304"/>
+					</transitionmap>
+				</hover>
+				<down this="25A9811C-BF13-44DB-815A000000000304" name="down" width="62" height="90" interactive="true" uniqueguid="25A9811C-BF13-44DB-815A000000000304">
+					<imagemetrics>
+						<image this="25A9811C-BF13-44DB-815A000000000310" uniqueguid="25A9811C-BF13-44DB-815A000000000310" componentimage="25A9811C-BF13-44DB-815A000000000318" width="62" height="90" colour="#C8AE90FF"/>
+						<image this="25A9811C-BF13-44DB-815A000000000311" uniqueguid="25A9811C-BF13-44DB-815A000000000311" componentimage="25A9811C-BF13-44DB-815A000000000319" width="62" height="90"/>
+						<image this="25A9811C-BF13-44DB-815A000000000316" uniqueguid="25A9811C-BF13-44DB-815A000000000316" componentimage="25A9811C-BF13-44DB-815A00000000031A" width="62" height="90" colour="#FFFFFFD0"/>
+					</imagemetrics>
+					<transitionmap>
+						<transition index="1" transition_m_target_state="25A9811C-BF13-44DB-815A000000000305"/>
+						<transition index="3" transition_m_target_state="25A9811C-BF13-44DB-815A000000000303"/>
+					</transitionmap>
+				</down>
+				<down_off this="25A9811C-BF13-44DB-815A000000000305" name="down_off" width="62" height="90" interactive="true" uniqueguid="25A9811C-BF13-44DB-815A000000000305">
+					<imagemetrics>
+						<image this="25A9811C-BF13-44DB-815A000000000312" uniqueguid="25A9811C-BF13-44DB-815A000000000312" componentimage="25A9811C-BF13-44DB-815A000000000318" width="62" height="90"/>
+						<image this="25A9811C-BF13-44DB-815A000000000313" uniqueguid="25A9811C-BF13-44DB-815A000000000313" componentimage="25A9811C-BF13-44DB-815A000000000319" width="62" height="90"/>
+						<image this="25A9811C-BF13-44DB-815A000000000317" uniqueguid="25A9811C-BF13-44DB-815A000000000317" componentimage="25A9811C-BF13-44DB-815A00000000031A" width="62" height="90" colour="#FFFFFF00"/>
+					</imagemetrics>
+					<transitionmap>
+						<transition transition_m_target_state="25A9811C-BF13-44DB-815A000000000304"/>
+						<transition index="8" transition_m_target_state="25A9811C-BF13-44DB-815A000000000302"/>
+					</transitionmap>
+				</down_off>
+			</states>
+		</art>
+		<root this="25A9811C-BF13-44DB-815A000000000300" id="root" uniqueguid="25A9811C-BF13-44DB-815A000000000300" uniqueguid_in_template="25A9811C-BF13-44DB-815A000000000300" currentstate="25A9811C-BF13-44DB-815A00000000031F" defaultstate="25A9811C-BF13-44DB-815A00000000031F">
+			<states>
+				<newstate this="25A9811C-BF13-44DB-815A00000000031F" name="NewState" width="1" height="1" uniqueguid="25A9811C-BF13-44DB-815A00000000031F"/>
+			</states>
+		</root>
+	</components>
+</layout>

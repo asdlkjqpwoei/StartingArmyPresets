@@ -1,0 +1,21 @@
+{
+	"runtime.version": "Lua 5.1",
+	"runtime.path": [
+		"src/?.lua",
+		"?.lua",
+		"?/init.lua"
+	],
+	"diagnostics.globals": [
+		"cm",
+		"common",
+		"core",
+		"out",
+		"UIComponent"
+	],
+	"workspace.ignoreDir": [
+		"build",
+		"dist",
+		"out",
+		"tools"
+	]
+}

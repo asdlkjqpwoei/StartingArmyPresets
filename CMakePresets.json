@@ -1,0 +1,38 @@
+{
+	"version": 6,
+	"cmakeMinimumRequired": {
+		"major": 3,
+		"minor": 25,
+		"patch": 0
+	},
+	"configurePresets": [
+		{
+			"name": "local",
+			"displayName": "Starting Army Presets",
+			"binaryDir": "${sourceDir}/out/build"
+		}
+	],
+	"buildPresets": [
+		{
+			"name": "local",
+			"configurePreset": "local",
+			"configuration": "Release",
+			"targets": ["pack"]
+		},
+		{
+			"name": "check",
+			"inherits": "local",
+			"targets": ["check"]
+		}
+	],
+	"testPresets": [
+		{
+			"name": "local",
+			"configurePreset": "local",
+			"configuration": "Release",
+			"output": {
+				"outputOnFailure": true
+			}
+		}
+	]
+}

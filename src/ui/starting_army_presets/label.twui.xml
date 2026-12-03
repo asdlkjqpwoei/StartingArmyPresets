@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout version="142">
+	<hierarchy>
+		<root this="25A9811C-BF13-44DB-815A000000000400">
+			<label this="25A9811C-BF13-44DB-815A000000000401"/>
+		</root>
+	</hierarchy>
+	<components>
+		<label this="25A9811C-BF13-44DB-815A000000000401" id="label" uniqueguid="25A9811C-BF13-44DB-815A000000000401" uniqueguid_in_template="25A9811C-BF13-44DB-815A000000000401" priority="222" currentstate="25A9811C-BF13-44DB-815A000000000402" defaultstate="25A9811C-BF13-44DB-815A000000000402">
+			<states>
+				<newstate this="25A9811C-BF13-44DB-815A000000000402" name="NewState" width="240" height="26" uniqueguid="25A9811C-BF13-44DB-815A000000000402">
+					<component_text text="" textvalign="Center" texthalign="Left" texthbehaviour="Never split" font_m_font_name="brand_body" font_m_size="14" font_m_colour="#FFF0D7FF" font_m_leading="2" fontcat_name="body_14"/>
+				</newstate>
+				<newstate this="25A9811C-BF13-44DB-815A000000000403" name="heading" width="240" height="26" uniqueguid="25A9811C-BF13-44DB-815A000000000403">
+					<component_text text="" textvalign="Center" texthalign="Left" texthbehaviour="Never split" font_m_font_name="brand_body" font_m_size="18" font_m_colour="#F4CD8DFF" font_m_leading="2" fontcat_name="body_18"/>
+				</newstate>
+				<newstate this="25A9811C-BF13-44DB-815A000000000404" name="center" width="240" height="26" uniqueguid="25A9811C-BF13-44DB-815A000000000404">
+					<component_text text="" textvalign="Center" texthalign="Center" texthbehaviour="Never split" font_m_font_name="brand_body" font_m_size="14" font_m_colour="#FFF0D7FF" font_m_leading="2" fontcat_name="body_14"/>
+				</newstate>
+				<newstate this="25A9811C-BF13-44DB-815A000000000405" name="price" width="240" height="26" uniqueguid="25A9811C-BF13-44DB-815A000000000405">
+					<component_text text="" textvalign="Center" texthalign="Center" texthbehaviour="Never split" font_m_font_name="brand_body" font_m_size="14" font_m_colour="#F4CD8DFF" font_m_leading="2" fontcat_name="body_14"/>
+				</newstate>
+				<newstate this="25A9811C-BF13-44DB-815A000000000406" name="unavailable" width="240" height="26" uniqueguid="25A9811C-BF13-44DB-815A000000000406">
+					<component_text text="" textvalign="Center" texthalign="Center" texthbehaviour="Never split" font_m_font_name="brand_body" font_m_size="14" font_m_colour="#F49A8AFF" font_m_leading="2" fontcat_name="body_14"/>
+				</newstate>
+				<newstate this="25A9811C-BF13-44DB-815A000000000407" name="caption" width="240" height="40" uniqueguid="25A9811C-BF13-44DB-815A000000000407">
+					<component_text text="" textvalign="Center" texthalign="Center" texthbehaviour="Slip by character" font_m_font_name="brand_body" font_m_size="12" font_m_colour="#FFF0D7FF" font_m_leading="2" fontcat_name="body_12"/>
+				</newstate>
+			</states>
+		</label>
+		<root this="25A9811C-BF13-44DB-815A000000000400" id="root" uniqueguid="25A9811C-BF13-44DB-815A000000000400" currentstate="25A9811C-BF13-44DB-815A00000000041F" defaultstate="25A9811C-BF13-44DB-815A00000000041F">
+			<states>
+				<newstate this="25A9811C-BF13-44DB-815A00000000041F" name="NewState" width="1" height="1" uniqueguid="25A9811C-BF13-44DB-815A00000000041F"/>
+			</states>
+		</root>
+	</components>
+</layout>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout version="142">
+	<hierarchy>
+		<root this="25A9811C-BF13-44DB-815A000000000200">
+			<shade this="25A9811C-BF13-44DB-815A000000000201"/>
+		</root>
+	</hierarchy>
+	<components>
+		<shade this="25A9811C-BF13-44DB-815A000000000201" id="shade" uniqueguid="25A9811C-BF13-44DB-815A000000000201" uniqueguid_in_template="25A9811C-BF13-44DB-815A000000000201" priority="240" currentstate="25A9811C-BF13-44DB-815A000000000202" defaultstate="25A9811C-BF13-44DB-815A000000000202">
+			<componentimages>
+				<component_image this="25A9811C-BF13-44DB-815A000000000218" uniqueguid="25A9811C-BF13-44DB-815A000000000218"/>
+			</componentimages>
+			<states>
+				<newstate this="25A9811C-BF13-44DB-815A000000000202" name="NewState" width="800" height="600" interactive="true" uniqueguid="25A9811C-BF13-44DB-815A000000000202">
+					<imagemetrics>
+						<image this="25A9811C-BF13-44DB-815A00000000020C" uniqueguid="25A9811C-BF13-44DB-815A00000000020C" componentimage="25A9811C-BF13-44DB-815A000000000218" width="800" height="600" colour="#000000B0"/>
+					</imagemetrics>
+				</newstate>
+			</states>
+		</shade>
+		<root this="25A9811C-BF13-44DB-815A000000000200" id="root" uniqueguid="25A9811C-BF13-44DB-815A000000000200" currentstate="25A9811C-BF13-44DB-815A00000000021F" defaultstate="25A9811C-BF13-44DB-815A00000000021F">
+			<states>
+				<newstate this="25A9811C-BF13-44DB-815A00000000021F" name="NewState" width="1" height="1" uniqueguid="25A9811C-BF13-44DB-815A00000000021F"/>
+			</states>
+		</root>
+	</components>
+</layout>
